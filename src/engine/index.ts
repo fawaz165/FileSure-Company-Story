@@ -10,6 +10,7 @@ export {
 export {
   formatFinancialYearDisplay,
   generateContinuousFinancialYears,
+  mapIsoDateToIndianFy,
   parseFinancialYear,
   parseStrictDate,
 } from './dates';

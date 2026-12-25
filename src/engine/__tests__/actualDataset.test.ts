@@ -113,17 +113,20 @@ describe('analyzeCompanyFilings on actual filings.json dataset', () => {
     expect(ids.some((id) => id.includes('missing-annual-returns'))).toBe(true);
   });
 
-  it('generates a deterministic business narrative grounded in verified facts and caveats', () => {
+  it('generates a concise (~80–120 word) deterministic narrative grounded in verified facts and caveats', () => {
     const narrative = result.narrative!;
+    const wordCount = narrative.fullText.trim().split(/\s+/).length;
+    expect(wordCount).toBeGreaterThanOrEqual(75);
+    expect(wordCount).toBeLessThanOrEqual(125);
     expect(narrative.fullText).toContain('Tarangini Packaging Private Limited');
     expect(narrative.fullText).toContain('2016-07-11');
     expect(narrative.fullText).toContain('Meera Joshi');
     expect(narrative.fullText).toContain('Arvind Rao');
     expect(narrative.formation).toBe(
-      'Tarangini Packaging Private Limited was incorporated on 2016-07-11 with founding directors Meera Joshi and Arvind Rao (initial capital: ₹1,00,000).',
+      'Tarangini Packaging Private Limited was incorporated on 2016-07-11 by Meera Joshi and Arvind Rao with ₹1,00,000 initial capital.',
     );
     expect(narrative.fullText).toContain('2020–21');
-    expect(narrative.fullText).toContain('₹11.25 Cr');
+    expect(narrative.fullText).toContain('2024–25');
     expect(narrative.fullText).not.toMatch(/failed to file|late filing|settled/i);
   });
 });

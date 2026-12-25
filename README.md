@@ -35,7 +35,8 @@ Visual inspection of `https://filesure.in` was blocked by a Cloudflare managed c
 ## Project Status
 
 - **Milestone 1 (Committed `98ec16c`):** Dataset audit, runtime/Node config, design tokens, Vite + React + TypeScript + Tailwind + testing/linting foundation, and initial documentation.
-- **Milestone 2 (Complete pending review):** Pure framework-independent TypeScript & Zod data-processing engine (`src/engine/`) with TDD unit and integration tests.
+- **Milestone 2 (Committed `803db2b`):** Pure framework-independent TypeScript & Zod data-processing engine (`src/engine/`) with TDD unit and integration tests.
+- **Milestone 3 (Complete pending review):** Production-quality institutional dashboard UI (`src/components/`, `src/App.tsx`), unit/component tests, and Playwright responsive & interactive E2E tests (`320px`–`1440px`).
 
 ## Setup & Scripts
 

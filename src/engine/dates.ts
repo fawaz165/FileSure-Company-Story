@@ -138,3 +138,13 @@ export function generateContinuousFinancialYears(startYear: number, endYear: num
 export function formatFinancialYearDisplay(canonicalFy: string): string {
   return canonicalFy.replace('-', '–');
 }
+
+/** Maps a valid ISO date (`YYYY-MM-DD`) to its Indian April–March financial year (`YYYY-YY`). */
+export function mapIsoDateToIndianFy(isoDate: string): string | null {
+  const match = ISO_DATE_RE.exec(isoDate.trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const fyStart = month >= 4 ? year : year - 1;
+  return `${fyStart}-${pad2((fyStart + 1) % 100)}`;
+}

@@ -41,3 +41,19 @@
 3. Added pre-parse size and array-length guards (`MAX_INPUT_BYTES = 10 MiB` before `JSON.parse`, `MAX_FILINGS_COUNT = 50_000` before Zod per-record validation) as practical mitigation against oversized payloads. This reduces browser memory-exhaustion risk but does not resolve the upstream `zod <4.6.6` advisory (`GHSA-mrhx-c7xc-m3w5`), which remains open unless upgraded to Zod v4.
 4. Fixed an unused parameter (`fy` in `resolveAccountsForFy`) caught by `tsc -b --noEmit` (`noUnusedParameters`) after the initial green test run.
 5. Addressed independent review findings: validated `revenue` and `profit` independently, guarded against integer overflow (`Number.isSafeInteger`), prevented false revision matches on negated notes (`"Not revised."`), preserved unknown-form extra fields during duplicate conflict checks, replaced local `file://` doc links with repo-relative links, and corrected raw/unique `Accounts` counts (`10` raw / `9` unique).
+
+---
+
+## Milestone 3 — Production-Quality Dashboard (2026-12-25)
+
+### Actions Taken
+
+1. Refined [`src/engine/narrative.ts`](./src/engine/narrative.ts) to generate a concise ~80–120 word executive summary (`110` words on `filings.json`) avoiding repetition of KPI card metrics, and added `mapIsoDateToIndianFy` in [`src/engine/dates.ts`](./src/engine/dates.ts).
+2. Built modular institutional UI components under `src/components/`: `CompanyHeader`, `JsonInputPanel`, `ExecutiveSummary`, `KpiGrid`, `FinancialCharts`, `CompanyJourney`, `DataQualityPanel`, `FilingExplorer`, and `ErrorAndEmptyStates`.
+3. Wired [`src/App.tsx`](./src/App.tsx) directly to `analyzeCompanyFilings` with client-side file-size validation, paste-JSON support, empty/malformed/partial-recovery states, and Reset-to-Sample.
+4. Added React Testing Library dashboard tests (`src/App.test.tsx`) and Playwright responsive/interactive E2E tests (`e2e/dashboard.spec.ts`) covering `320px`, `375px`, `768px`, `1024px`, and `1440px`.
+5. Caught and fixed real issues during Milestone 3 verification:
+   - `App.test.tsx` initially failed on unscoped `getByText`/`getByRole` queries matching multiple sections (`₹11.25 Cr`, `FY 2021–22`, `<option>Loan repaid</option>`); scoped queries cleanly with `within(...)` and added `{ timeout: 5000 }` for lazy-loaded chunks.
+   - Visual review of the `1440px` and `375px` screenshots caught negative Y-axis labels formatted as `₹-35L` instead of `-₹35L` and tight horizontal X-axis labels; fixed `tickFormatter` and angled X-axis labels.
+   - Playwright `webServer` hung during Windows teardown because `vite preview` spawned via shell kept handles open; replaced with programmatic `vite.preview()` in [`e2e/global-setup.ts`](./e2e/global-setup.ts) closing HTTP keep-alive connections (`closeAllConnections()`), resulting in clean exit code `0` (`9.2s`).
+   - Lazy-loaded `FinancialCharts` and `FilingExplorer` via `React.lazy`, splitting the single `716.08 kB` (`198.13 kB` gzip) JS bundle into a `283.51 kB` (`81.31 kB` gzip) entry chunk plus async `425.53 kB` (`115.57 kB` gzip) chart and `7.43 kB` (`2.43 kB` gzip) explorer chunks.
