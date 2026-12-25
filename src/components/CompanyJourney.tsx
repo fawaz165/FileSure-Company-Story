@@ -163,13 +163,13 @@ export function CompanyJourney({ ledger, timeline }: CompanyJourneyProps) {
                         </span>
 
                         {isMissing && (
-                          <span className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-[#B45309]">
+                          <span className="rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">
                             Accounts Unavailable
                           </span>
                         )}
                         {row?.hasAnomaly && (
-                          <span className="inline-flex items-center gap-1 rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-[#B45309]">
-                            <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">
+                            <AlertTriangle className="h-3 w-3 text-[#B45309]" aria-hidden="true" />
                             Scale Anomaly
                           </span>
                         )}
@@ -238,7 +238,7 @@ export function CompanyJourney({ ledger, timeline }: CompanyJourneyProps) {
                                   </span>
                                 )}
                                 {ev.duplicateCount > 1 && (
-                                  <span className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-[#B45309]">
+                                  <span className="rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
                                     Deduplicated (×{ev.duplicateCount})
                                   </span>
                                 )}

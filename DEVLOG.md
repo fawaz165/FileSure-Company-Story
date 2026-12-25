@@ -57,3 +57,15 @@
    - Visual review of the `1440px` and `375px` screenshots caught negative Y-axis labels formatted as `₹-35L` instead of `-₹35L` and tight horizontal X-axis labels; fixed `tickFormatter` and angled X-axis labels.
    - Playwright `webServer` hung during Windows teardown because `vite preview` spawned via shell kept handles open; replaced with programmatic `vite.preview()` in [`e2e/global-setup.ts`](./e2e/global-setup.ts) closing HTTP keep-alive connections (`closeAllConnections()`), resulting in clean exit code `0` (`9.2s`).
    - Lazy-loaded `FinancialCharts` and `FilingExplorer` via `React.lazy`, splitting the single `716.08 kB` (`198.13 kB` gzip) JS bundle into a `283.51 kB` (`81.31 kB` gzip) entry chunk plus async `425.53 kB` (`115.57 kB` gzip) chart and `7.43 kB` (`2.43 kB` gzip) explorer chunks.
+
+---
+
+## Milestone 4 — Production Readiness (2026-12-25)
+
+### Actions Taken
+
+1. Added [`public/favicon.svg`](./public/favicon.svg), meta description in [`index.html`](./index.html), [`vercel.json`](./vercel.json) (build/output config + security headers), and GitHub Actions CI workflow [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) targeting Node 22.
+2. Verified [`filings.json`](./filings.json) SHA-256 unchanged (`BA2E47F2F4185975D3F34483F1397BAF8E0A6DB06C57D84D1BADDD862DADFF1C`) and verified GitHub target (`fawaz165/FileSure-Company-Story`) does not yet exist remotely.
+3. Ran Google Lighthouse against the production `vite preview` build (`Performance: 97`, `Accessibility: 96`, `Best Practices: 100`, `SEO: 100`), caught two genuine issues, and fixed them:
+   - Small `10px` amber warning pills (`#B45309` on `#FFFBEB`) had `4.19:1` contrast (below WCAG AA `4.5:1`); darkened pill text to `text-amber-800` (`#92400E`) while preserving `#B45309` warning borders/icons.
+   - Lazy-loaded `FinancialCharts` and `FilingExplorer` caused a CLS shift when replacing small `Suspense` placeholders; added reserved `min-h-[780px]` and `min-h-[460px]` fallback heights.

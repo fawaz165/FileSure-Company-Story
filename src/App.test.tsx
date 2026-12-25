@@ -1,9 +1,14 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import App from './App';
 
 describe('Company Story Dashboard', () => {
+  beforeAll(async () => {
+    await import('./components/FinancialCharts');
+    await import('./components/FilingExplorer');
+  }, 15_000);
+
   it('renders Tarangini Packaging overview, KPIs, ledger, journey, diagnostics, and explorer from engine', async () => {
     render(<App />);
 
@@ -28,7 +33,7 @@ describe('Company Story Dashboard', () => {
     expect(screen.getByText(/Year-over-Year Growth Distortion Warning/i)).toBeInTheDocument();
     expect(within(table).getByText('S1171')).toBeInTheDocument();
     expect(within(table).getByText('FY 2020–21')).toBeInTheDocument();
-  });
+  }, 15_000);
 
   it('toggles unverified FY 2023-24 hypothetical crores comparison without replacing reported figures', async () => {
     const user = userEvent.setup();

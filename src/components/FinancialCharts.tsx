@@ -258,7 +258,7 @@ export function FinancialCharts({ ledger, hypothetical }: FinancialChartsProps) 
               aria-pressed={showHypothetical}
               className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
                 showHypothetical
-                  ? 'border-[#B45309] bg-amber-50 text-[#B45309]'
+                  ? 'border-[#B45309] bg-amber-50 text-amber-800'
                   : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -360,7 +360,7 @@ export function FinancialCharts({ ledger, hypothetical }: FinancialChartsProps) 
                 Reported
               </span>
               {ledger.some((r) => r.hasAnomaly) && (
-                <span className="inline-flex items-center gap-1 font-medium text-[#B45309]">
+                <span className="inline-flex items-center gap-1 font-medium text-amber-800">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#B45309]" aria-hidden="true" />
                   Anomaly Flagged
                 </span>
@@ -602,7 +602,7 @@ export function FinancialCharts({ ledger, hypothetical }: FinancialChartsProps) 
                     </td>
                     <td
                       className={`whitespace-nowrap px-3 py-2.5 text-right tabular-nums ${
-                        row.revenueGrowthFlagged ? 'font-semibold text-[#B45309]' : 'text-slate-700'
+                        row.revenueGrowthFlagged ? 'font-semibold text-amber-800' : 'text-slate-700'
                       }`}
                     >
                       {row.revenueGrowthPct !== null

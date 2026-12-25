@@ -19,9 +19,17 @@ const FilingExplorer = lazy(() =>
   import('./components/FilingExplorer').then((m) => ({ default: m.FilingExplorer })),
 );
 
-function SectionLoadingFallback({ label }: { label: string }) {
+function SectionLoadingFallback({
+  label,
+  minHeightClass,
+}: {
+  label: string;
+  minHeightClass: string;
+}) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6 text-xs text-slate-500">
+    <div
+      className={`rounded-lg border border-slate-200 bg-white p-6 text-xs text-slate-500 ${minHeightClass}`}
+    >
       {label}
     </div>
   );
@@ -111,7 +119,14 @@ export function App() {
 
                 <KpiGrid overview={analysis.overview} ledger={analysis.ledger} />
 
-                <Suspense fallback={<SectionLoadingFallback label="Loading financial charts…" />}>
+                <Suspense
+                  fallback={
+                    <SectionLoadingFallback
+                      label="Loading financial charts…"
+                      minHeightClass="min-h-[780px]"
+                    />
+                  }
+                >
                   <FinancialCharts ledger={analysis.ledger} hypothetical={analysis.hypothetical} />
                 </Suspense>
 
@@ -119,7 +134,14 @@ export function App() {
 
                 <DataQualityPanel diagnostics={analysis.diagnostics} />
 
-                <Suspense fallback={<SectionLoadingFallback label="Loading filing explorer…" />}>
+                <Suspense
+                  fallback={
+                    <SectionLoadingFallback
+                      label="Loading filing explorer…"
+                      minHeightClass="min-h-[460px]"
+                    />
+                  }
+                >
                   <FilingExplorer filings={analysis.normalizedFilings} />
                 </Suspense>
               </>

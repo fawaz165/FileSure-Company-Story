@@ -30,7 +30,7 @@ function getBadgeStyle(issue: DiagnosticIssue): { label: string; className: stri
   if (issue.category === 'suspected-anomaly') {
     return {
       label: 'Suspected Anomaly',
-      className: 'border-amber-200 bg-amber-50 text-[#B45309]',
+      className: 'border-amber-300 bg-amber-50 text-amber-800',
     };
   }
   if (issue.severity === 'error') {
@@ -42,7 +42,7 @@ function getBadgeStyle(issue: DiagnosticIssue): { label: string; className: stri
   if (issue.severity === 'warning') {
     return {
       label: 'Confirmed Issue',
-      className: 'border-amber-200 bg-amber-50 text-[#B45309]',
+      className: 'border-amber-300 bg-amber-50 text-amber-800',
     };
   }
   return {

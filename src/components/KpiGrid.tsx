@@ -47,8 +47,11 @@ export function KpiGrid({ overview, ledger }: KpiGridProps) {
             )}
           </div>
           {overview.latestRevenueGrowthFlagged && (
-            <p className="mt-2 flex items-start gap-1 text-[11px] font-medium text-[#B45309]">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <p className="mt-2 flex items-start gap-1 text-[11px] font-medium text-amber-800">
+              <AlertTriangle
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B45309]"
+                aria-hidden="true"
+              />
               <span>YoY growth vs prior FY is flagged (see anomaly warning below).</span>
             </p>
           )}
@@ -120,8 +123,8 @@ export function KpiGrid({ overview, ledger }: KpiGridProps) {
             {overview.rawRecordCount} raw filings ({overview.uniqueFilingIdCount} unique IDs)
           </p>
           {overview.missingFinancialYears.length > 0 ? (
-            <p className="mt-2 inline-flex items-center gap-1 rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-[#B45309]">
-              <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <p className="mt-2 inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">
+              <AlertTriangle className="h-3 w-3 shrink-0 text-[#B45309]" aria-hidden="true" />
               <span>
                 Absent:{' '}
                 {overview.missingFinancialYears
