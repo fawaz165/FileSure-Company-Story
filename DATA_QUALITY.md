@@ -1,10 +1,10 @@
 # Data Quality Audit — `filings.json`
 
-This document records the independent audit of the preserved source dataset [`filings.json`](file:///d:/FileSure-Company-Story/filings.json) (`Tarangini Packaging Private Limited`). Every claim below was verified directly against the 19 JSON objects in `filings.json`.
+This document records the independent audit of the preserved source dataset [`filings.json`](./filings.json) (`Tarangini Packaging Private Limited`). Every claim below was verified directly against the 19 JSON objects in `filings.json`.
 
 ## Source Dataset Integrity
 
-- **Canonical File:** [`filings.json`](file:///d:/FileSure-Company-Story/filings.json) (preserved unchanged; single source of truth)
+- **Canonical File:** [`filings.json`](./filings.json) (preserved unchanged; single source of truth)
 - **Official Origin:** `https://careers.filesure.in/public/data/filings.json`
 - **SHA-256 Checksum:** `BA2E47F2F4185975D3F34483F1397BAF8E0A6DB06C57D84D1BADDD862DADFF1C` (verified identical against the remote assignment URL on 2026-12-25)
 - **Record Count:** 19 raw filing records (`18` unique filing IDs)
@@ -21,7 +21,7 @@ This document records the independent audit of the preserved source dataset [`fi
    - Array order is not chronological: `S1129` (`2021-01-12`) precedes `S1130` and `S1131` (`2020-12-02`), and `S1190` (`2019-06-30`) appears after `S1171` (`2022-12-15`).
    - **Handling:** Sort normalized events chronologically by normalized filing date (`YYYY-MM-DD`) without relying on raw array order or filing ID order.
 3. **Mixed Financial Units:**
-   - `Accounts` filings mix `rupees` (`S1014`), `lakhs` (`S1042`, `S1081`, `S1129`, `S1166`, `S1171`, `S1239`, `S1266`), and `crores` (`S1204`), while corporate event fields use rupee integers (`capital_inr`, `raised_inr`, `amount_inr`).
+   - The 10 raw `Accounts` records (9 unique `Accounts` filing IDs) mix `rupees` (1 record: `S1014`), `lakhs` (8 raw records / 7 unique IDs: `S1042`, `S1081`×2, `S1129`, `S1166`, `S1171`, `S1239`, `S1266`), and `crores` (1 record: `S1204`), while corporate event fields use rupee integers (`capital_inr`, `raised_inr`, `amount_inr`).
    - **Handling:** Convert all monetary amounts internally to INR while preserving original values and units for traceability.
 4. **Missing Accounts for FY `2020-21`:**
    - Accounts cover 8 of the 9 financial years (`2016-17` through `2024-25`), with zero filings attributed to `financial_year: "2020-21"`.

@@ -7,7 +7,7 @@ An interactive corporate intelligence brief that transforms raw Indian corporate
 ## Canonical Dataset Integrity
 
 - **Source:** `https://careers.filesure.in/public/data/filings.json`
-- **Local Canonical File:** [`filings.json`](file:///d:/FileSure-Company-Story/filings.json) (preserved unchanged)
+- **Local Canonical File:** [`filings.json`](./filings.json) (preserved unchanged)
 - **SHA-256:** `BA2E47F2F4185975D3F34483F1397BAF8E0A6DB06C57D84D1BADDD862DADFF1C`
 
 ## Design Direction
@@ -21,10 +21,21 @@ Visual inspection of `https://filesure.in` was blocked by a Cloudflare managed c
 
 ## Tech Stack & Runtime
 
-- **Node.js:** `>=22.0.0 <23.0.0` (see [`.nvmrc`](file:///d:/FileSure-Company-Story/.nvmrc); verified on `v22.24.0`, `npm 10.9.9`)
+- **Node.js:** `>=22.0.0 <23.0.0` (see [`.nvmrc`](./.nvmrc); verified on `v22.24.0`, `npm 10.9.9`)
 - **UI & Charts:** React `18.3.1`, TypeScript (strict mode), Tailwind CSS v4, Recharts `2.15.4`, Lucide React
-- **Validation & Processing:** Zod + pure TypeScript deterministic financial & audit engine
+- **Validation & Processing:** Zod + pure TypeScript deterministic financial & audit engine (`src/engine/`)
 - **Build & Quality:** Vite, Vitest, React Testing Library, Playwright, ESLint, Prettier
+
+## Security & Input Bounds
+
+- Uploaded/pasted JSON is processed strictly client-side in the browser and never sent to external servers.
+- Inputs larger than `10 MiB` (`MAX_INPUT_BYTES`) are rejected before reading/parsing JSON, and arrays exceeding `50,000` filings (`MAX_FILINGS_COUNT`) are rejected before per-record Zod schema processing.
+- `npm audit --omit=dev` reports 1 high-severity advisory (`zod <4.6.6`, `GHSA-mrhx-c7xc-m3w5`); the size and array-length pre-checks mitigate practical browser exposure, while the upstream advisory itself remains present on `zod@3.25.76` (resolving it requires a breaking major upgrade to Zod v4).
+
+## Project Status
+
+- **Milestone 1 (Committed `98ec16c`):** Dataset audit, runtime/Node config, design tokens, Vite + React + TypeScript + Tailwind + testing/linting foundation, and initial documentation.
+- **Milestone 2 (Complete pending review):** Pure framework-independent TypeScript & Zod data-processing engine (`src/engine/`) with TDD unit and integration tests.
 
 ## Setup & Scripts
 
